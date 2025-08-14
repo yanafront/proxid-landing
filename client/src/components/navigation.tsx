@@ -20,7 +20,7 @@ export default function Navigation() {
     <nav className="fixed top-0 w-full z-50 glass-morphism">
       <div className="container mx-auto px-6 py-4 flex justify-between items-center">
         <div 
-          className="text-2xl font-black text-electric-blue cursor-pointer hover:scale-105 transition-transform" 
+          className="text-2xl font-black wow-gradient cursor-pointer hover:scale-105 transition-transform bg-clip-text text-transparent" 
           data-testid="logo"
           onClick={() => scrollToSection("hero")}
         >
@@ -29,16 +29,42 @@ export default function Navigation() {
         
         <div className="hidden md:flex space-x-8">
           <a 
+            href="#problem" 
+            onClick={(e) => handleNavClick(e, "problem")}
+            className={`relative text-white hover:text-electric-orange transition-all duration-300 group ${
+              activeLink === "problem" ? "text-electric-orange" : ""
+            }`}
+            data-testid="link-problem"
+          >
+            Problem
+            <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-electric-orange to-electric-purple transition-all duration-500 group-hover:w-full ${
+              activeLink === "problem" ? "w-full animate-pulse" : ""
+            }`}></span>
+          </a>
+          <a 
             href="#features" 
             onClick={(e) => handleNavClick(e, "features")}
-            className={`relative text-white hover:text-electric-blue transition-all duration-300 group ${
-              activeLink === "features" ? "text-electric-blue" : ""
+            className={`relative text-white hover:text-electric-purple transition-all duration-300 group ${
+              activeLink === "features" ? "text-electric-purple" : ""
             }`}
             data-testid="link-features"
           >
             Features
-            <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-electric-blue transition-all duration-500 group-hover:w-full ${
+            <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-electric-purple to-neon-green transition-all duration-500 group-hover:w-full ${
               activeLink === "features" ? "w-full animate-pulse" : ""
+            }`}></span>
+          </a>
+          <a 
+            href="#benefits" 
+            onClick={(e) => handleNavClick(e, "benefits")}
+            className={`relative text-white hover:text-neon-green transition-all duration-300 group ${
+              activeLink === "benefits" ? "text-neon-green" : ""
+            }`}
+            data-testid="link-benefits"
+          >
+            Benefits
+            <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon-green to-electric-blue transition-all duration-500 group-hover:w-full ${
+              activeLink === "benefits" ? "w-full animate-pulse" : ""
             }`}></span>
           </a>
           <a 
@@ -50,21 +76,8 @@ export default function Navigation() {
             data-testid="link-pricing"
           >
             Pricing
-            <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-electric-blue transition-all duration-500 group-hover:w-full ${
+            <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-electric-blue to-electric-orange transition-all duration-500 group-hover:w-full ${
               activeLink === "pricing" ? "w-full animate-pulse" : ""
-            }`}></span>
-          </a>
-          <a 
-            href="#benefits" 
-            onClick={(e) => handleNavClick(e, "benefits")}
-            className={`relative text-white hover:text-electric-blue transition-all duration-300 group ${
-              activeLink === "benefits" ? "text-electric-blue" : ""
-            }`}
-            data-testid="link-benefits"
-          >
-            Benefits
-            <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-electric-blue transition-all duration-500 group-hover:w-full ${
-              activeLink === "benefits" ? "w-full animate-pulse" : ""
             }`}></span>
           </a>
         </div>
@@ -95,12 +108,28 @@ export default function Navigation() {
         }`}>
           <div className="container mx-auto px-6 py-4 space-y-4">
             <a 
+              href="#problem" 
+              onClick={(e) => handleNavClick(e, "problem")}
+              className="block text-white hover:text-electric-orange transition-colors py-2"
+              data-testid="mobile-link-problem"
+            >
+              Problem
+            </a>
+            <a 
               href="#features" 
               onClick={(e) => handleNavClick(e, "features")}
-              className="block text-white hover:text-electric-blue transition-colors py-2"
+              className="block text-white hover:text-electric-purple transition-colors py-2"
               data-testid="mobile-link-features"
             >
               Features
+            </a>
+            <a 
+              href="#benefits" 
+              onClick={(e) => handleNavClick(e, "benefits")}
+              className="block text-white hover:text-neon-green transition-colors py-2"
+              data-testid="mobile-link-benefits"
+            >
+              Benefits
             </a>
             <a 
               href="#pricing" 
@@ -110,16 +139,8 @@ export default function Navigation() {
             >
               Pricing
             </a>
-            <a 
-              href="#benefits" 
-              onClick={(e) => handleNavClick(e, "benefits")}
-              className="block text-white hover:text-electric-blue transition-colors py-2"
-              data-testid="mobile-link-benefits"
-            >
-              Benefits
-            </a>
             <button 
-              className="w-full bg-electric-blue text-black px-6 py-3 rounded-lg font-bold hover:bg-deep-blue transition-colors no-shadow"
+              className="w-full bg-gradient-to-r from-electric-blue to-electric-purple text-black px-6 py-3 rounded-lg font-bold hover:scale-105 hover:shadow-lg hover:shadow-electric-blue/50 transition-all duration-300 no-shadow"
               data-testid="mobile-button-signin"
             >
               Sign In

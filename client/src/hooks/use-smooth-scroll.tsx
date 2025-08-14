@@ -1,9 +1,23 @@
 import { useCallback } from "react";
 
+// Sequential scroll state management
+let isScrolling = false;
+let scrollQueue: string[] = [];
+
 export function useSmoothScroll() {
-  const scrollToSection = useCallback((sectionId: string) => {
+  const processScrollQueue = useCallback(() => {
+    if (scrollQueue.length === 0) {
+      isScrolling = false;
+      return;
+    }
+
+    const sectionId = scrollQueue.shift()!;
     const element = document.getElementById(sectionId);
-    if (!element) return;
+    
+    if (!element) {
+      processScrollQueue();
+      return;
+    }
 
     const headerHeight = 80;
     const targetPosition = element.offsetTop - headerHeight;
@@ -27,11 +41,23 @@ export function useSmoothScroll() {
       
       if (timeElapsed < duration) {
         requestAnimationFrame(animation);
+      } else {
+        // Animation complete, process next in queue after small delay
+        setTimeout(() => processScrollQueue(), 150);
       }
     };
 
     requestAnimationFrame(animation);
   }, []);
+
+  const scrollToSection = useCallback((sectionId: string) => {
+    scrollQueue.push(sectionId);
+    
+    if (!isScrolling) {
+      isScrolling = true;
+      processScrollQueue();
+    }
+  }, [processScrollQueue]);
 
   return scrollToSection;
 }

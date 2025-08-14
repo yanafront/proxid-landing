@@ -22,7 +22,7 @@ export default function HeroSection() {
         <div className="mb-8 animate-slide-up">
           <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight text-shadow-none">
             Your startup won't die<br />
-            <span className="text-electric-blue">from lack of people.</span><br />
+            <span className="color-shift">from lack of people.</span><br />
             <span className="text-2xl md:text-3xl font-bold text-gray-300">
               Not on our watch.
             </span>
@@ -33,13 +33,13 @@ export default function HeroSection() {
         
         <div className="flex flex-col md:flex-row gap-4 justify-center items-center mb-8">
           <button 
-            className="bg-electric-blue text-black px-8 py-4 rounded-xl font-black text-lg animate-pulse-glow hover:scale-105 transition-transform no-shadow"
+            className="bg-gradient-to-r from-electric-blue to-electric-purple text-black px-8 py-4 rounded-xl font-black text-lg animate-pulse-glow hover:scale-105 hover:shadow-2xl hover:shadow-electric-blue/50 transition-all duration-300 no-shadow"
             data-testid="button-try-free"
           >
             Try for Free
           </button>
           <button 
-            className="glass-morphism px-8 py-4 rounded-xl font-bold text-lg hover:glass-blue transition-colors no-shadow"
+            className="bg-gradient-to-r from-electric-orange to-neon-green text-black px-8 py-4 rounded-xl font-black text-lg hover:scale-105 hover:shadow-2xl hover:shadow-electric-orange/50 transition-all duration-300 no-shadow"
             data-testid="button-watch-demo"
           >
             Watch 30s Demo
@@ -47,17 +47,17 @@ export default function HeroSection() {
         </div>
         
         <div className="flex flex-col md:flex-row gap-8 justify-center text-center">
-          <div className="animate-counter" data-testid="counter-job-seekers">
-            <div className="text-3xl font-black text-electric-blue counter-number">
+          <div className="animate-counter p-6 rounded-xl glass-morphism hover:bg-glass-orange transition-all duration-300" data-testid="counter-job-seekers">
+            <div className="text-3xl font-black text-electric-orange counter-number mb-2">
               {animatedJobSeekers}
             </div>
-            <div className="text-sm text-gray-400">Looking for jobs</div>
+            <div className="text-sm text-gray-300 font-medium">Looking for jobs</div>
           </div>
-          <div className="animate-counter" data-testid="counter-talent-hunters">
-            <div className="text-3xl font-black text-electric-blue counter-number">
+          <div className="animate-counter p-6 rounded-xl glass-morphism hover:bg-glass-purple transition-all duration-300" data-testid="counter-talent-hunters">
+            <div className="text-3xl font-black text-electric-purple counter-number mb-2">
               {animatedTalentHunters}
             </div>
-            <div className="text-sm text-gray-400">Looking for talent</div>
+            <div className="text-sm text-gray-300 font-medium">Looking for talent</div>
           </div>
         </div>
       </div>

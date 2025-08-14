@@ -2,11 +2,11 @@ import { useState, useEffect } from "react";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 
 const sections = [
-  { id: "hero", label: "Home" },
-  { id: "problem", label: "Problem" },
-  { id: "features", label: "Solution" },
-  { id: "benefits", label: "Benefits" },
-  { id: "pricing", label: "Pricing" }
+  { id: "hero", label: "Home", color: "electric-blue" },
+  { id: "problem", label: "Problem", color: "electric-orange" },
+  { id: "features", label: "Solution", color: "electric-purple" },
+  { id: "benefits", label: "Benefits", color: "neon-green" },
+  { id: "pricing", label: "Pricing", color: "electric-blue" }
 ];
 
 export default function ScrollIndicator() {
@@ -56,34 +56,40 @@ export default function ScrollIndicator() {
       {/* Progress Bar */}
       <div className="absolute -left-8 w-1 h-32 bg-white/10 rounded-full">
         <div 
-          className="w-full bg-electric-blue rounded-full transition-all duration-300"
+          className="w-full rounded-full transition-all duration-300 bg-gradient-to-b from-electric-blue via-electric-purple to-electric-orange"
           style={{ height: `${scrollProgress}%` }}
         />
       </div>
 
       {/* Section Indicators */}
       <div className="space-y-4">
-        {sections.map((section, index) => (
-          <div key={section.id} className="relative group">
-            <button
-              onClick={() => scrollToSection(section.id)}
-              className={`w-3 h-3 rounded-full border-2 transition-all duration-300 hover:scale-125 ${
-                activeSection === section.id
-                  ? "bg-electric-blue border-electric-blue scale-125"
-                  : "bg-transparent border-white/40 hover:border-electric-blue"
-              }`}
-              data-testid={`scroll-indicator-${section.id}`}
-            />
-            
-            {/* Tooltip */}
-            <div className={`absolute right-6 top-1/2 transform -translate-y-1/2 px-3 py-1 bg-electric-blue text-black text-sm font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap pointer-events-none ${
-              activeSection === section.id ? "opacity-100" : ""
-            }`}>
-              {section.label}
-              <div className="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-1 w-2 h-2 bg-electric-blue rotate-45" />
+        {sections.map((section, index) => {
+          const colorClass = `bg-${section.color}`;
+          const borderColorClass = `border-${section.color}`;
+          const hoverBorderClass = `hover:border-${section.color}`;
+          
+          return (
+            <div key={section.id} className="relative group">
+              <button
+                onClick={() => scrollToSection(section.id)}
+                className={`w-3 h-3 rounded-full border-2 transition-all duration-300 hover:scale-125 ${
+                  activeSection === section.id
+                    ? `${colorClass} ${borderColorClass} scale-125 shadow-lg shadow-${section.color}/50`
+                    : `bg-transparent border-white/40 ${hoverBorderClass}`
+                }`}
+                data-testid={`scroll-indicator-${section.id}`}
+              />
+              
+              {/* Tooltip */}
+              <div className={`absolute right-6 top-1/2 transform -translate-y-1/2 px-3 py-1 ${colorClass} text-black text-sm font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap pointer-events-none shadow-lg ${
+                activeSection === section.id ? "opacity-100" : ""
+              }`}>
+                {section.label}
+                <div className={`absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-1 w-2 h-2 ${colorClass} rotate-45`} />
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Magnetic Effect */}

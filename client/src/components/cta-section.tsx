@@ -5,18 +5,18 @@ export default function CTASection() {
       <div className="container mx-auto px-6 text-center relative z-10">
         <h2 className="text-5xl md:text-7xl font-black mb-8 text-shadow-none" data-testid="heading-cta">
           Your team is waiting.<br />
-          <span className="text-electric-blue">Join ProxiD today.</span>
+          <span className="color-shift">Join ProxiD today.</span>
         </h2>
         
         <div className="flex flex-col md:flex-row gap-6 justify-center items-center mb-12">
           <button 
-            className="bg-electric-blue text-black px-12 py-6 rounded-2xl font-black text-xl hover:bg-deep-blue transition-all hover:scale-105 no-shadow"
+            className="wow-gradient text-black px-12 py-6 rounded-2xl font-black text-xl hover:scale-105 hover:glow-pulse transition-all duration-300 no-shadow"
             data-testid="button-start-now"
           >
             Start Now
           </button>
           <button 
-            className="glass-morphism px-12 py-6 rounded-2xl font-bold text-xl hover:glass-blue transition-colors no-shadow"
+            className="bg-gradient-to-r from-electric-purple to-neon-green text-black px-12 py-6 rounded-2xl font-black text-xl hover:scale-105 hover:shadow-2xl hover:shadow-electric-purple/50 transition-all duration-300 no-shadow"
             data-testid="button-see-how-it-works"
           >
             See How It Works

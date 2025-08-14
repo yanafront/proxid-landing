@@ -32,6 +32,9 @@
   --glass-blue: hsla(206, 100%, 50%, 0.1);
   --electric-blue: hsl(206, 100%, 50%);
   --deep-blue: hsl(206, 100%, 40%);
+  --electric-orange: hsl(25, 100%, 55%);
+  --electric-purple: hsl(270, 100%, 65%);
+  --neon-green: hsl(120, 100%, 50%);
   --pure-black: hsl(0, 0%, 0%);
   --font-sans: 'Inter', sans-serif;
   --font-serif: Georgia, serif;
@@ -162,6 +165,46 @@
   .bg-gradient-radial {
     background: radial-gradient(circle, var(--tw-gradient-stops));
   }
+  
+  .glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite alternate;
+  }
+  
+  .color-shift {
+    animation: color-shift 3s ease-in-out infinite;
+  }
+  
+  .wow-gradient {
+    background: linear-gradient(45deg, 
+      var(--electric-blue) 0%, 
+      var(--electric-purple) 25%, 
+      var(--electric-orange) 50%, 
+      var(--neon-green) 75%, 
+      var(--electric-blue) 100%);
+    background-size: 400% 400%;
+    animation: gradient-shift 4s ease infinite;
+  }
+}
+
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 0 10px var(--electric-blue), 0 0 20px var(--electric-blue), 0 0 30px var(--electric-blue);
+  }
+  100% {
+    box-shadow: 0 0 20px var(--electric-purple), 0 0 30px var(--electric-purple), 0 0 40px var(--electric-purple);
+  }
+}
+
+@keyframes color-shift {
+  0%, 100% { color: var(--electric-blue); }
+  25% { color: var(--electric-orange); }
+  50% { color: var(--electric-purple); }
+  75% { color: var(--neon-green); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 @keyframes pulse-glow {

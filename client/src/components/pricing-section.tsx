@@ -36,21 +36,21 @@ export default function PricingSection() {
               <span className="text-6xl">🚀</span>
             </div>
             <h3 className="text-2xl font-bold mb-4">Starter</h3>
-            <div className="text-4xl font-black text-electric-blue mb-2">Free</div>
+            <div className="text-4xl font-black text-electric-orange mb-2">Free</div>
             <p className="text-gray-300 mb-6">Perfect for testing the waters</p>
             <ul className="text-left space-y-2 mb-8">
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>5 job posts
+                <span className="text-electric-orange mr-2">✓</span>5 job posts
               </li>
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>Basic matching
+                <span className="text-electric-orange mr-2">✓</span>Basic matching
               </li>
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>Community access
+                <span className="text-electric-orange mr-2">✓</span>Community access
               </li>
             </ul>
             <button 
-              className="w-full bg-electric-blue text-black py-3 rounded-xl font-bold hover:bg-deep-blue transition-colors no-shadow"
+              className="w-full bg-gradient-to-r from-electric-orange to-electric-purple text-black py-3 rounded-xl font-bold hover:scale-105 hover:shadow-lg hover:shadow-electric-orange/50 transition-all duration-300 no-shadow"
               data-testid="button-get-started"
             >
               Get Started
@@ -67,30 +67,30 @@ export default function PricingSection() {
             <div className="mb-6">
               <span className="text-6xl">⚡</span>
             </div>
-            <div className="bg-electric-blue text-black px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block no-shadow">
+            <div className="bg-gradient-to-r from-electric-purple to-neon-green text-black px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block no-shadow">
               Most Popular
             </div>
             <h3 className="text-2xl font-bold mb-4">Basic</h3>
-            <div className="text-4xl font-black text-electric-blue mb-2">
+            <div className="text-4xl font-black text-electric-purple mb-2">
               $15<span className="text-lg text-gray-400">/month</span>
             </div>
             <p className="text-gray-300 mb-6">For growing startups</p>
             <ul className="text-left space-y-2 mb-8">
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>50 job posts
+                <span className="text-electric-purple mr-2">✓</span>50 job posts
               </li>
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>AI matching
+                <span className="text-electric-purple mr-2">✓</span>AI matching
               </li>
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>Video resumes
+                <span className="text-electric-purple mr-2">✓</span>Video resumes
               </li>
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>Analytics dashboard
+                <span className="text-electric-purple mr-2">✓</span>Analytics dashboard
               </li>
             </ul>
             <button 
-              className="w-full bg-electric-blue text-black py-3 rounded-xl font-bold hover:bg-deep-blue transition-colors no-shadow"
+              className="w-full bg-gradient-to-r from-electric-purple to-neon-green text-black py-3 rounded-xl font-bold hover:scale-105 hover:shadow-lg hover:shadow-electric-purple/50 transition-all duration-300 no-shadow"
               data-testid="button-choose-basic"
             >
               Choose Basic
@@ -108,29 +108,29 @@ export default function PricingSection() {
               <span className="text-6xl">🏆</span>
             </div>
             <h3 className="text-2xl font-bold mb-4">Pro</h3>
-            <div className="text-4xl font-black text-electric-blue mb-2">
+            <div className="text-4xl font-black text-neon-green mb-2">
               $199<span className="text-lg text-gray-400">/month</span>
             </div>
             <p className="text-gray-300 mb-6">For established companies</p>
             <ul className="text-left space-y-2 mb-8">
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>Unlimited posts
+                <span className="text-neon-green mr-2">✓</span>Unlimited posts
               </li>
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>Advanced AI matching
+                <span className="text-neon-green mr-2">✓</span>Advanced AI matching
               </li>
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>Talent exchange
+                <span className="text-neon-green mr-2">✓</span>Talent exchange
               </li>
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>Priority support
+                <span className="text-neon-green mr-2">✓</span>Priority support
               </li>
               <li className="flex items-center">
-                <span className="text-electric-blue mr-2">✓</span>Custom integrations
+                <span className="text-neon-green mr-2">✓</span>Custom integrations
               </li>
             </ul>
             <button 
-              className="w-full bg-electric-blue text-black py-3 rounded-xl font-bold hover:bg-deep-blue transition-colors no-shadow"
+              className="w-full bg-gradient-to-r from-neon-green to-electric-blue text-black py-3 rounded-xl font-bold hover:scale-105 hover:shadow-lg hover:shadow-neon-green/50 transition-all duration-300 no-shadow"
               data-testid="button-go-pro"
             >
               Go Pro

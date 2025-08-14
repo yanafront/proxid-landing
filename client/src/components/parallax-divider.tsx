@@ -22,9 +22,12 @@ export default function ParallaxDivider({
       className={`relative h-32 overflow-hidden ${className}`}
       style={{ transform }}
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-electric-blue/5 to-transparent"></div>
+      <div className="absolute inset-0 wow-gradient opacity-10"></div>
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-electric-blue/30 to-transparent"></div>
+        <div className="w-full h-0.5 wow-gradient opacity-50"></div>
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-1/2 h-px bg-gradient-to-r from-electric-orange via-electric-purple to-neon-green opacity-70"></div>
       </div>
     </div>
   );
