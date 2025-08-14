@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import SwipeDemo from "./swipe-demo";
-import ParticleBackground from "./particle-background";
+import AnimatedBackground from "./animated-background";
 import { useCounterAnimation } from "@/hooks/use-counter-animation";
 
 export default function HeroSection() {
@@ -15,8 +15,8 @@ export default function HeroSection() {
   const animatedTalentHunters = useCounterAnimation(talentHunters);
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative" data-testid="section-hero">
-      <ParticleBackground />
+    <section className="min-h-screen flex items-center justify-center relative overflow-hidden" data-testid="section-hero">
+      <AnimatedBackground />
       
       <div className="container mx-auto px-6 text-center z-10">
         <div className="mb-8 animate-slide-up">

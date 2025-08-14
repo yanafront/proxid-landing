@@ -1,15 +1,37 @@
+import { useIntersectionObserver, useParallax } from "@/hooks/use-parallax";
+
 export default function PricingSection() {
+  const [ref, isVisible] = useIntersectionObserver(0.2);
+  const scrollY = useParallax();
+
   return (
-    <section className="py-20" id="pricing" data-testid="section-pricing">
+    <section 
+      ref={ref}
+      className="py-20 relative" 
+      id="pricing" 
+      data-testid="section-pricing"
+      style={{ transform: `translateY(${scrollY * 0.04}px)` }}
+    >
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-6xl font-black mb-8 text-shadow-none" data-testid="heading-pricing">
+          <h2 
+            className={`text-4xl md:text-6xl font-black mb-8 text-shadow-none transition-all duration-1000 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+            }`}
+            data-testid="heading-pricing"
+          >
             Choose Your Plan
           </h2>
         </div>
         
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <div className="pricing-card glass-morphism rounded-2xl p-8 text-center transition-all duration-300" data-testid="plan-starter">
+          <div 
+            className={`pricing-card glass-morphism rounded-2xl p-8 text-center transition-all duration-700 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"
+            }`}
+            style={{ transitionDelay: "200ms" }}
+            data-testid="plan-starter"
+          >
             <div className="mb-6">
               <span className="text-6xl">🚀</span>
             </div>
@@ -35,7 +57,13 @@ export default function PricingSection() {
             </button>
           </div>
           
-          <div className="pricing-card glass-morphism rounded-2xl p-8 text-center transition-all duration-300 border-2 border-electric-blue" data-testid="plan-basic">
+          <div 
+            className={`pricing-card glass-morphism rounded-2xl p-8 text-center transition-all duration-700 border-2 border-electric-blue ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"
+            }`}
+            style={{ transitionDelay: "400ms" }}
+            data-testid="plan-basic"
+          >
             <div className="mb-6">
               <span className="text-6xl">⚡</span>
             </div>
@@ -69,7 +97,13 @@ export default function PricingSection() {
             </button>
           </div>
           
-          <div className="pricing-card glass-morphism rounded-2xl p-8 text-center transition-all duration-300" data-testid="plan-pro">
+          <div 
+            className={`pricing-card glass-morphism rounded-2xl p-8 text-center transition-all duration-700 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"
+            }`}
+            style={{ transitionDelay: "600ms" }}
+            data-testid="plan-pro"
+          >
             <div className="mb-6">
               <span className="text-6xl">🏆</span>
             </div>

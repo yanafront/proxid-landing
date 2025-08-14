@@ -7,17 +7,24 @@ import BenefitsSection from "@/components/benefits-section";
 import PricingSection from "@/components/pricing-section";
 import CTASection from "@/components/cta-section";
 import Footer from "@/components/footer";
+import ParallaxDivider from "@/components/parallax-divider";
 
 export default function Home() {
   return (
     <div className="bg-pure-black text-white font-sans overflow-x-hidden">
       <Navigation />
       <HeroSection />
+      <ParallaxDivider direction="down" intensity={0.3} />
       <ProblemSection />
+      <ParallaxDivider direction="up" intensity={0.4} />
       <SolutionSection />
+      <ParallaxDivider direction="down" intensity={0.2} />
       <AudienceSection />
+      <ParallaxDivider direction="up" intensity={0.3} />
       <BenefitsSection />
+      <ParallaxDivider direction="down" intensity={0.2} />
       <PricingSection />
+      <ParallaxDivider direction="up" intensity={0.1} />
       <CTASection />
       <Footer />
     </div>

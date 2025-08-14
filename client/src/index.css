@@ -126,10 +126,19 @@
     position: absolute;
     top: 0;
     left: 0;
-    color: #ff4b91;
+    color: hsl(220, 100%, 70%);
     overflow: hidden;
-    clip: rect(0, 900px, 0, 0);
-    animation: glitch 2s infinite linear alternate-reverse;
+    animation: glitch 3s infinite linear alternate-reverse;
+  }
+  
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: hsl(200, 100%, 60%);
+    overflow: hidden;
+    animation: glitch 2s infinite linear alternate;
   }
   
   .counter-number {
@@ -168,12 +177,50 @@
 }
 
 @keyframes glitch {
-  0% { transform: translate(0); }
-  20% { transform: translate(-2px, 2px); }
-  40% { transform: translate(-2px, -2px); }
-  60% { transform: translate(2px, 2px); }
-  80% { transform: translate(2px, -2px); }
-  100% { transform: translate(0); }
+  0% { 
+    transform: translate(0); 
+    clip-path: inset(0 0 0 0);
+  }
+  10% { 
+    transform: translate(-1px, 1px); 
+    clip-path: inset(20% 0 60% 0);
+  }
+  20% { 
+    transform: translate(-1px, -1px); 
+    clip-path: inset(60% 0 20% 0);
+  }
+  30% { 
+    transform: translate(1px, 1px); 
+    clip-path: inset(40% 0 40% 0);
+  }
+  40% { 
+    transform: translate(1px, -1px); 
+    clip-path: inset(10% 0 80% 0);
+  }
+  50% { 
+    transform: translate(-1px, 1px); 
+    clip-path: inset(80% 0 10% 0);
+  }
+  60% { 
+    transform: translate(1px, 1px); 
+    clip-path: inset(30% 0 50% 0);
+  }
+  70% { 
+    transform: translate(-1px, -1px); 
+    clip-path: inset(70% 0 20% 0);
+  }
+  80% { 
+    transform: translate(1px, -1px); 
+    clip-path: inset(50% 0 30% 0);
+  }
+  90% { 
+    transform: translate(-1px, 1px); 
+    clip-path: inset(90% 0 5% 0);
+  }
+  100% { 
+    transform: translate(0); 
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @keyframes slide-up {

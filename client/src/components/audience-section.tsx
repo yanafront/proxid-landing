@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useIntersectionObserver, useParallax } from "@/hooks/use-parallax";
 
 type AudienceType = "founder" | "intern" | "hr" | "freelancer";
 
@@ -23,12 +24,25 @@ const audienceContent = {
 
 export default function AudienceSection() {
   const [activeAudience, setActiveAudience] = useState<AudienceType>("founder");
+  const [ref, isVisible] = useIntersectionObserver(0.2);
+  const scrollY = useParallax();
 
   return (
-    <section className="py-20" id="audience" data-testid="section-audience">
+    <section 
+      ref={ref}
+      className="py-20 relative" 
+      id="audience" 
+      data-testid="section-audience"
+      style={{ transform: `translateY(${scrollY * 0.08}px)` }}
+    >
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-6xl font-black mb-8 text-shadow-none" data-testid="heading-audience">
+          <h2 
+            className={`text-4xl md:text-6xl font-black mb-8 text-shadow-none transition-all duration-1000 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+            }`}
+            data-testid="heading-audience"
+          >
             Who It's For
           </h2>
           
