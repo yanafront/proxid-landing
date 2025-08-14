@@ -15,7 +15,7 @@ export default function HeroSection() {
   const animatedTalentHunters = useCounterAnimation(talentHunters);
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden" data-testid="section-hero">
+    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden" data-testid="section-hero">
       <AnimatedBackground />
       
       <div className="container mx-auto px-6 text-center z-10">

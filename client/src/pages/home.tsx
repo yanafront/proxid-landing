@@ -8,11 +8,13 @@ import PricingSection from "@/components/pricing-section";
 import CTASection from "@/components/cta-section";
 import Footer from "@/components/footer";
 import ParallaxDivider from "@/components/parallax-divider";
+import ScrollIndicator from "@/components/scroll-indicator";
 
 export default function Home() {
   return (
     <div className="bg-pure-black text-white font-sans overflow-x-hidden">
       <Navigation />
+      <ScrollIndicator />
       <HeroSection />
       <ParallaxDivider direction="down" intensity={0.3} />
       <ProblemSection />

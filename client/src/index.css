@@ -158,6 +158,10 @@
   .no-shadow {
     box-shadow: none !important;
   }
+  
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
 }
 
 @keyframes pulse-glow {
