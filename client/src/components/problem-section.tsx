@@ -1,8 +1,19 @@
 import { useIntersectionObserver, useParallax } from "@/hooks/use-parallax";
+import { useState, useEffect } from "react";
 
 export default function ProblemSection() {
   const [ref, isVisible] = useIntersectionObserver(0.3);
   const scrollY = useParallax();
+  const [triggerGlitch, setTriggerGlitch] = useState(false);
+
+  useEffect(() => {
+    if (isVisible && !triggerGlitch) {
+      setTimeout(() => {
+        setTriggerGlitch(true);
+        setTimeout(() => setTriggerGlitch(false), 1000);
+      }, 500);
+    }
+  }, [isVisible, triggerGlitch]);
 
   return (
     <section 
@@ -14,10 +25,9 @@ export default function ProblemSection() {
     >
       <div className="container mx-auto px-6 text-center">
         <h2 
-          className={`text-4xl md:text-6xl font-black mb-16 glitch-text text-shadow-none transition-all duration-1000 ${
+          className={`text-4xl md:text-6xl font-black mb-16 text-shadow-none transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-          data-text="The Problem"
+          } ${triggerGlitch ? "animate-glitch text-electric-blue" : "text-white"}`}
           data-testid="heading-problem"
         >
           The Problem
