@@ -1,0 +1,32 @@
+export default function CTASection() {
+  return (
+    <section className="py-32 relative overflow-hidden" data-testid="section-cta">
+      <div className="absolute inset-0 bg-gradient-to-r from-electric-blue/20 via-deep-blue/20 to-electric-blue/20"></div>
+      <div className="container mx-auto px-6 text-center relative z-10">
+        <h2 className="text-5xl md:text-7xl font-black mb-8 text-shadow-none" data-testid="heading-cta">
+          Your team is waiting.<br />
+          <span className="text-electric-blue">Join ProxiD today.</span>
+        </h2>
+        
+        <div className="flex flex-col md:flex-row gap-6 justify-center items-center mb-12">
+          <button 
+            className="bg-electric-blue text-black px-12 py-6 rounded-2xl font-black text-xl hover:bg-deep-blue transition-all hover:scale-105 no-shadow"
+            data-testid="button-start-now"
+          >
+            Start Now
+          </button>
+          <button 
+            className="glass-morphism px-12 py-6 rounded-2xl font-bold text-xl hover:glass-blue transition-colors no-shadow"
+            data-testid="button-see-how-it-works"
+          >
+            See How It Works
+          </button>
+        </div>
+        
+        <p className="text-gray-400 max-w-2xl mx-auto" data-testid="text-join-startups">
+          Join over 1,200 startups already using ProxiD to build their dream teams.
+        </p>
+      </div>
+    </section>
+  );
+}
