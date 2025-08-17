@@ -5,20 +5,20 @@ type AudienceType = "founder" | "intern" | "hr" | "freelancer";
 
 const audienceContent = {
   founder: {
-    title: "Our release is on fire. Our team is not. Let's fix that.",
-    description: "Find pre-vetted talent faster than your competitors. Build your dream team without the nightmare hiring process."
+    title: "Наш релиз в огне. Наша команда - нет. Давайте это исправим.",
+    description: "Найдите предварительно проверенных талантов быстрее, чем ваши конкуренты. Создайте команду мечты без кошмарного процесса найма."
   },
   intern: {
-    title: "Get hired faster than you can say 'portfolio'.",
-    description: "Skip the endless applications. Show your skills with video resumes and get matched with startups that actually want you."
+    title: "Получите работу быстрее, чем успеете сказать 'портфолио'.",
+    description: "Пропустите бесконечные заявки. Покажите свои навыки с помощью видео-резюме и получите совпадение со стартапами, которые действительно хотят вас."
   },
   hr: {
-    title: "Hire without the headache.",
-    description: "Cut recruitment costs by 60% and find quality candidates 3x faster. Your CEO will thank you."
+    title: "Нанимайте без головной боли.",
+    description: "Сократите расходы на рекрутинг на 60% и найдите качественных кандидатов в 3 раза быстрее. Ваш CEO скажет вам спасибо."
   },
   freelancer: {
-    title: "Meet your next team over coffee, not over months.",
-    description: "Connect with startups looking for your exact skills. Build lasting partnerships that go beyond single projects."
+    title: "Познакомьтесь со своей следующей командой за кофе, а не за месяцы.",
+    description: "Свяжитесь со стартапами, ищущими именно ваши навыки. Создайте долгосрочные партнерства, выходящие за рамки отдельных проектов."
   }
 };
 
@@ -43,7 +43,7 @@ export default function AudienceSection() {
             }`}
             data-testid="heading-audience"
           >
-            Who It's For
+            Для кого это
           </h2>
           
           <div className="flex flex-wrap justify-center gap-4 mb-12">
@@ -58,7 +58,7 @@ export default function AudienceSection() {
                 onClick={() => setActiveAudience(type as AudienceType)}
                 data-testid={`button-audience-${type}`}
               >
-                I'm {type === "hr" ? "in HR" : `a ${type.charAt(0).toUpperCase() + type.slice(1)}`}
+                Я {type === "hr" ? "в HR" : type === "founder" ? "основатель" : type === "intern" ? "стажер" : "фрилансер"}
               </button>
             ))}
           </div>

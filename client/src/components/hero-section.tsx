@@ -21,10 +21,10 @@ export default function HeroSection() {
       <div className="container mx-auto px-6 text-center z-10">
         <div className="mb-8 animate-slide-up">
           <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight text-shadow-none">
-            Your startup won't die<br />
-            <span className="color-shift">from lack of people.</span><br />
+            Ваш стартап не умрет<br />
+            <span className="color-shift">от нехватки людей.</span><br />
             <span className="text-2xl md:text-3xl font-bold text-gray-300">
-              Not on our watch.
+              Не под нашим присмотром.
             </span>
           </h1>
         </div>
@@ -36,13 +36,13 @@ export default function HeroSection() {
             className="bg-gradient-to-r from-electric-blue to-electric-purple text-black px-8 py-4 rounded-xl font-black text-lg animate-pulse-glow hover:scale-105 hover:shadow-2xl hover:shadow-electric-blue/50 transition-all duration-300 no-shadow"
             data-testid="button-try-free"
           >
-            Try for Free
+            Попробовать бесплатно
           </button>
           <button 
             className="bg-gradient-to-r from-electric-orange to-neon-green text-black px-8 py-4 rounded-xl font-black text-lg hover:scale-105 hover:shadow-2xl hover:shadow-electric-orange/50 transition-all duration-300 no-shadow"
             data-testid="button-watch-demo"
           >
-            Watch 30s Demo
+            Смотреть 30с демо
           </button>
         </div>
         
@@ -51,13 +51,13 @@ export default function HeroSection() {
             <div className="text-3xl font-black text-electric-orange counter-number mb-2">
               {animatedJobSeekers}
             </div>
-            <div className="text-sm text-gray-300 font-medium">Looking for jobs</div>
+            <div className="text-sm text-gray-300 font-medium">Ищут работу</div>
           </div>
           <div className="animate-counter p-6 rounded-xl glass-morphism hover:bg-glass-purple transition-all duration-300" data-testid="counter-talent-hunters">
             <div className="text-3xl font-black text-electric-purple counter-number mb-2">
               {animatedTalentHunters}
             </div>
-            <div className="text-sm text-gray-300 font-medium">Looking for talent</div>
+            <div className="text-sm text-gray-300 font-medium">Ищут таланты</div>
           </div>
         </div>
       </div>

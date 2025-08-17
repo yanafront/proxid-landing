@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProxiD - Talent Exchange Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-blue': '#0080FF',
+                        'deep-blue': '#0040FF',
+                        'pure-black': '#000000',
+                        'glass-white': 'rgba(255, 255, 255, 0.1)',
+                        'glass-blue': 'rgba(0, 128, 255, 0.1)'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'glitch': 'glitch 0.5s ease-in-out',
+                        'slide-up': 'slide-up 0.6s ease-out',
+                        'counter': 'counter 0.3s ease-out'
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { transform: 'scale(1)', backgroundColor: '#0080FF' },
+                            '50%': { transform: 'scale(1.05)', backgroundColor: '#0040FF' }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        'glitch': {
+                            '0%': { transform: 'translate(0)' },
+                            '20%': { transform: 'translate(-2px, 2px)' },
+                            '40%': { transform: 'translate(-2px, -2px)' },
+                            '60%': { transform: 'translate(2px, 2px)' },
+                            '80%': { transform: 'translate(2px, -2px)' },
+                            '100%': { transform: 'translate(0)' }
+                        },
+                        'slide-up': {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        'counter': {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        * {
+            box-shadow: none !important;
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-blue {
+            background: rgba(0, 128, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 128, 255, 0.2);
+        }
+        .swipe-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .swipe-card:hover {
+            transform: translateX(10px) rotate(2deg);
+        }
+        .parallax-section {
+            transform-style: preserve-3d;
+        }
+        .glitch-text {
+            position: relative;
+            color: #0080FF;
+        }
+        .glitch-text::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: #FF4B91;
+            overflow: hidden;
+            clip: rect(0, 900px, 0, 0);
+            animation: glitch 2s infinite linear alternate-reverse;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+        .audience-slider {
+            transition: all 0.4s ease;
+        }
+        .audience-option.active {
+            background: linear-gradient(135deg, #0080FF, #0040FF);
+        }
+        .particle-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #0080FF;
+            border-radius: 50%;
+            animation: float 3s infinite ease-in-out;
+        }
+        .video-loop {
+            object-fit: cover;
+        }
+        .counter-number {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-pure-black text-white font-inter overflow-x-hidden">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-morphism">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-black text-electric-blue">ProxiD</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#features" class="text-white hover:text-electric-blue transition-colors">Features</a>
+                <a href="#pricing" class="text-white hover:text-electric-blue transition-colors">Pricing</a>
+                <a href="#contact" class="text-white hover:text-electric-blue transition-colors">Contact</a>
+            </div>
+            <button class="bg-electric-blue text-black px-6 py-2 rounded-lg font-bold hover:bg-deep-blue transition-colors">
+                Sign In
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative particle-container">
+        <!-- Particle Background -->
+        <div class="absolute inset-0">
+            <div class="particle" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 20%; top: 30%; animation-delay: 0.5s;"></div>
+            <div class="particle" style="left: 80%; top: 40%; animation-delay: 1s;"></div>
+            <div class="particle" style="left: 70%; top: 60%; animation-delay: 1.5s;"></div>
+            <div class="particle" style="left: 30%; top: 70%; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 90%; top: 80%; animation-delay: 2.5s;"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 text-center z-10">
+            <div class="mb-8 animate-slide-up">
+                <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                    Your startup won't die<br>
+                    <span class="text-electric-blue">from lack of people.</span><br>
+                    <span class="text-2xl md:text-3xl font-bold text-gray-300">Not on our watch.</span>
+                </h1>
+            </div>
+            
+            <!-- Live Swipe Demo -->
+            <div class="flex justify-center mb-8">
+                <div class="relative">
+                    <!-- Card Stack -->
+                    <div class="swipe-card glass-morphism rounded-2xl p-6 w-80 absolute transform rotate-3">
+                        <!-- Modern office space interior with glass walls and contemporary furniture -->
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Modern office workspace" class="w-full h-32 object-cover rounded-lg mb-4">
+                        <h3 class="text-lg font-bold text-white mb-2">Senior Frontend Developer</h3>
+                        <p class="text-sm text-gray-300 mb-3">Remote • $80-120k • React, TypeScript</p>
+                        <div class="flex justify-between">
+                            <button class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm">Pass</button>
+                            <button class="bg-electric-blue text-black px-4 py-2 rounded-lg text-sm">Match</button>
+                        </div>
+                    </div>
+                    
+                    <div class="swipe-card glass-morphism rounded-2xl p-6 w-80 transform -rotate-2">
+                        <!-- Diverse startup team collaborating around a modern conference table -->
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Startup team collaboration" class="w-full h-32 object-cover rounded-lg mb-4">
+                        <h3 class="text-lg font-bold text-white mb-2">Marketing Intern</h3>
+                        <p class="text-sm text-gray-300 mb-3">San Francisco • $15-20/hr • Growth, Social</p>
+                        <div class="flex justify-between">
+                            <button class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm">Pass</button>
+                            <button class="bg-electric-blue text-black px-4 py-2 rounded-lg text-sm">Match</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center mb-8">
+                <button class="bg-electric-blue text-black px-8 py-4 rounded-xl font-black text-lg animate-pulse-glow hover:scale-105 transition-transform">
+                    Try for Free
+                </button>
+                <button class="glass-morphism px-8 py-4 rounded-xl font-bold text-lg hover:bg-glass-blue transition-colors">
+                    Watch 30s Demo
+                </button>
+            </div>
+            
+            <!-- Real-time Counters -->
+            <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                <div class="animate-counter">
+                    <div class="text-3xl font-black text-electric-blue counter-number" data-count="842">842</div>
+                    <div class="text-sm text-gray-400">Looking for jobs</div>
+                </div>
+                <div class="animate-counter">
+                    <div class="text-3xl font-black text-electric-blue counter-number" data-count="126">126</div>
+                    <div class="text-sm text-gray-400">Looking for talent</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-20 parallax-section" id="problem">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-6xl font-black mb-16 glitch-text" data-text="The Problem">The Problem</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="glass-morphism rounded-2xl p-8 hover:glass-blue transition-colors">
+                    <div class="text-5xl font-black text-electric-blue mb-4">40%</div>
+                    <h3 class="text-xl font-bold mb-2">Time Wasted</h3>
+                    <p class="text-gray-300">Employee time lost in inefficient hiring processes</p>
+                </div>
+                
+                <div class="glass-morphism rounded-2xl p-8 hover:glass-blue transition-colors">
+                    <div class="text-5xl font-black text-electric-blue mb-4">67%</div>
+                    <h3 class="text-xl font-bold mb-2">Overpaying</h3>
+                    <p class="text-gray-300">Companies spend too much on recruitment agencies</p>
+                </div>
+                
+                <div class="glass-morphism rounded-2xl p-8 hover:glass-blue transition-colors">
+                    <div class="text-5xl font-black text-electric-blue mb-4">3+</div>
+                    <h3 class="text-xl font-bold mb-2">Months</h3>
+                    <p class="text-gray-300">Average time for interns to land their first job</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="py-20" id="features">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black mb-6">
+                    Work finds you.<br>
+                    <span class="text-electric-blue">Not the other way around.</span>
+                </h2>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <!-- Professional networking event with people exchanging business cards -->
+                    <video autoplay muted loop class="w-full rounded-2xl video-loop">
+                        <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=c27eecc69a27dbc4ff2b87d38afc35f1a9e3c1ed&profile_id=164&oauth2_token_id=57447761" type="video/mp4">
+                        <!-- Tech recruitment professional reviewing candidate profiles on laptop -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450" alt="Tech recruitment process" class="w-full rounded-2xl">
+                    </video>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-electric-blue text-black p-3 rounded-xl">
+                            <span class="text-2xl">🎯</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">AI-matching — 89% accuracy</h3>
+                            <p class="text-gray-300">Our smart algorithm connects the right talent with the right opportunities</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-electric-blue text-black p-3 rounded-xl">
+                            <span class="text-2xl">🎥</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Video resumes — save time</h3>
+                            <p class="text-gray-300">Skip the back-and-forth emails. See candidates in action instantly</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-electric-blue text-black p-3 rounded-xl">
+                            <span class="text-2xl">🔄</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Talent exchange between companies</h3>
+                            <p class="text-gray-300">Share resources, build partnerships, grow together</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-electric-blue text-black p-3 rounded-xl">
+                            <span class="text-2xl">📊</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Real-time analytics & reporting</h3>
+                            <p class="text-gray-300">Track your hiring success with detailed insights</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who It's For Section -->
+    <section class="py-20" id="audience">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black mb-8">Who It's For</h2>
+                
+                <!-- Interactive Slider -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="audience-option active px-6 py-3 rounded-xl font-bold transition-all" data-target="founder">
+                        I'm a Founder
+                    </button>
+                    <button class="audience-option glass-morphism px-6 py-3 rounded-xl font-bold transition-all" data-target="intern">
+                        I'm an Intern
+                    </button>
+                    <button class="audience-option glass-morphism px-6 py-3 rounded-xl font-bold transition-all" data-target="hr">
+                        I'm in HR
+                    </button>
+                    <button class="audience-option glass-morphism px-6 py-3 rounded-xl font-bold transition-all" data-target="freelancer">
+                        I'm a Freelancer
+                    </button>
+                </div>
+                
+                <!-- Dynamic Content -->
+                <div class="audience-content" id="founder-content">
+                    <h3 class="text-3xl font-bold mb-4 text-electric-blue">
+                        "Our release is on fire. Our team is not. Let's fix that."
+                    </h3>
+                    <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                        Find pre-vetted talent faster than your competitors. Build your dream team without the nightmare hiring process.
+                    </p>
+                </div>
+                
+                <div class="audience-content hidden" id="intern-content">
+                    <h3 class="text-3xl font-bold mb-4 text-electric-blue">
+                        "Get hired faster than you can say 'portfolio'."
+                    </h3>
+                    <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                        Skip the endless applications. Show your skills with video resumes and get matched with startups that actually want you.
+                    </p>
+                </div>
+                
+                <div class="audience-content hidden" id="hr-content">
+                    <h3 class="text-3xl font-bold mb-4 text-electric-blue">
+                        "Hire without the headache."
+                    </h3>
+                    <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                        Cut recruitment costs by 60% and find quality candidates 3x faster. Your CEO will thank you.
+                    </p>
+                </div>
+                
+                <div class="audience-content hidden" id="freelancer-content">
+                    <h3 class="text-3xl font-bold mb-4 text-electric-blue">
+                        "Meet your next team over coffee, not over months."
+                    </h3>
+                    <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                        Connect with startups looking for your exact skills. Build lasting partnerships that go beyond single projects.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-20" id="benefits">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black mb-8">Why ProxiD?</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="glass-morphism rounded-2xl p-8 text-center hover:glass-blue transition-all hover:-translate-y-2">
+                    <div class="bg-electric-blue text-black p-4 rounded-xl inline-block mb-6">
+                        <span class="text-3xl">⚡</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Speed</h3>
+                    <div class="text-4xl font-black text-electric-blue mb-2">60%</div>
+                    <p class="text-gray-300">Faster hiring than traditional methods</p>
+                </div>
+                
+                <div class="glass-morphism rounded-2xl p-8 text-center hover:glass-blue transition-all hover:-translate-y-2">
+                    <div class="bg-electric-blue text-black p-4 rounded-xl inline-block mb-6">
+                        <span class="text-3xl">💰</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Savings</h3>
+                    <div class="text-4xl font-black text-electric-blue mb-2">$20K+</div>
+                    <p class="text-gray-300">Average yearly savings per company</p>
+                </div>
+                
+                <div class="glass-morphism rounded-2xl p-8 text-center hover:glass-blue transition-all hover:-translate-y-2">
+                    <div class="bg-electric-blue text-black p-4 rounded-xl inline-block mb-6">
+                        <span class="text-3xl">📊</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Cost</h3>
+                    <div class="text-4xl font-black text-electric-blue mb-2">60%</div>
+                    <p class="text-gray-300">Cheaper than traditional recruitment agencies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-20" id="pricing">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black mb-8">Choose Your Plan</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Starter Plan -->
+                <div class="pricing-card glass-morphism rounded-2xl p-8 text-center transition-all duration-300">
+                    <div class="mb-6">
+                        <span class="text-6xl">🚀</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Starter</h3>
+                    <div class="text-4xl font-black text-electric-blue mb-2">Free</div>
+                    <p class="text-gray-300 mb-6">Perfect for testing the waters</p>
+                    <ul class="text-left space-y-2 mb-8">
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>5 job posts</li>
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>Basic matching</li>
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>Community access</li>
+                    </ul>
+                    <button class="w-full bg-electric-blue text-black py-3 rounded-xl font-bold hover:bg-deep-blue transition-colors">
+                        Get Started
+                    </button>
+                </div>
+                
+                <!-- Basic Plan -->
+                <div class="pricing-card glass-morphism rounded-2xl p-8 text-center transition-all duration-300 border-2 border-electric-blue">
+                    <div class="mb-6">
+                        <span class="text-6xl">⚡</span>
+                    </div>
+                    <div class="bg-electric-blue text-black px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block">
+                        Most Popular
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Basic</h3>
+                    <div class="text-4xl font-black text-electric-blue mb-2">$15<span class="text-lg text-gray-400">/month</span></div>
+                    <p class="text-gray-300 mb-6">For growing startups</p>
+                    <ul class="text-left space-y-2 mb-8">
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>50 job posts</li>
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>AI matching</li>
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>Video resumes</li>
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>Analytics dashboard</li>
+                    </ul>
+                    <button class="w-full bg-electric-blue text-black py-3 rounded-xl font-bold hover:bg-deep-blue transition-colors">
+                        Choose Basic
+                    </button>
+                </div>
+                
+                <!-- Pro Plan -->
+                <div class="pricing-card glass-morphism rounded-2xl p-8 text-center transition-all duration-300">
+                    <div class="mb-6">
+                        <span class="text-6xl">🏆</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Pro</h3>
+                    <div class="text-4xl font-black text-electric-blue mb-2">$199<span class="text-lg text-gray-400">/month</span></div>
+                    <p class="text-gray-300 mb-6">For established companies</p>
+                    <ul class="text-left space-y-2 mb-8">
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>Unlimited posts</li>
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>Advanced AI matching</li>
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>Talent exchange</li>
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>Priority support</li>
+                        <li class="flex items-center"><span class="text-electric-blue mr-2">✓</span>Custom integrations</li>
+                    </ul>
+                    <button class="w-full bg-electric-blue text-black py-3 rounded-xl font-bold hover:bg-deep-blue transition-colors">
+                        Go Pro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-electric-blue/20 via-deep-blue/20 to-electric-blue/20"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="text-5xl md:text-7xl font-black mb-8">
+                Your team is waiting.<br>
+                <span class="text-electric-blue">Join ProxiD today.</span>
+            </h2>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center mb-12">
+                <button class="bg-electric-blue text-black px-12 py-6 rounded-2xl font-black text-xl hover:bg-deep-blue transition-all hover:scale-105">
+                    Start Now
+                </button>
+                <button class="glass-morphism px-12 py-6 rounded-2xl font-bold text-xl hover:glass-blue transition-colors">
+                    See How It Works
+                </button>
+            </div>
+            
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Join over 1,200 startups already using ProxiD to build their dream teams.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 glass-morphism">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-black text-electric-blue mb-4">ProxiD</div>
+                    <p class="text-gray-400">The future of talent exchange.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 ProxiD. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // IIFE to scope all JavaScript functionality
+        (function() {
+            // Counter Animation
+            function animateCounters() {
+                const counters = document.querySelectorAll('.counter-number');
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-count'));
+                    let current = 0;
+                    const increment = target / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        counter.textContent = Math.floor(current);
+                        if (current >= target) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        }
+                    }, 40);
+                });
+            }
+
+            // Audience Slider
+            function initAudienceSlider() {
+                const options = document.querySelectorAll('.audience-option');
+                const contents = document.querySelectorAll('.audience-content');
+                
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remove active class from all options
+                        options.forEach(opt => {
+                            opt.classList.remove('active');
+                            opt.classList.add('glass-morphism');
+                            opt.style.background = '';
+                        });
+                        
+                        // Add active class to clicked option
+                        this.classList.add('active');
+                        this.classList.remove('glass-morphism');
+                        this.style.background = 'linear-gradient(135deg, #0080FF, #0040FF)';
+                        
+                        // Hide all content
+                        contents.forEach(content => {
+                            content.classList.add('hidden');
+                        });
+                        
+                        // Show target content
+                        const target = this.getAttribute('data-target');
+                        document.getElementById(target + '-content').classList.remove('hidden');
+                    });
+                });
+            }
+
+            // Swipe Card Animation
+            function initSwipeDemo() {
+                const cards = document.querySelectorAll('.swipe-card');
+                let currentCard = 0;
+                
+                setInterval(() => {
+                    cards[currentCard].style.transform = 'translateX(100px) rotate(10deg)';
+                    cards[currentCard].style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        cards[currentCard].style.transform = currentCard === 0 ? 'rotate(3deg)' : 'rotate(-2deg)';
+                        cards[currentCard].style.opacity = '1';
+                        currentCard = (currentCard + 1) % cards.length;
+                    }, 1000);
+                }, 3000);
+            }
+
+            // Intersection Observer for animations
+            function initScrollAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -100px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.animationPlayState = 'running';
+                            entry.target.classList.add('animate-slide-up');
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe all sections
+                const sections = document.querySelectorAll('section > div');
+                sections.forEach(section => {
+                    observer.observe(section);
+                });
+            }
+
+            // Smooth scrolling for navigation links
+            function initSmoothScrolling() {
+                const links = document.querySelectorAll('a[href^="#"]');
+                links.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+            }
+
+            // Pricing card hover effects
+            function initPricingCards() {
+                const cards = document.querySelectorAll('.pricing-card');
+                cards.forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-10px) scale(1.02)';
+                        this.style.transition = 'all 0.3s ease';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    });
+                });
+            }
+
+            // Initialize all functionality when DOM is loaded
+            document.addEventListener('DOMContentLoaded', function() {
+                animateCounters();
+                initAudienceSlider();
+                initSwipeDemo();
+                initScrollAnimations();
+                initSmoothScrolling();
+                initPricingCards();
+                
+                // Start counter animation after a delay
+                setTimeout(animateCounters, 1000);
+            });
+
+            // TODO: Implement business logic for:
+            // - Form submissions and user registration
+            // - API calls for real-time data
+            // - State management for user sessions
+            // - Video demo popup functionality
+            // - WebGL particle system optimization
+            // - Real swipe gesture handling on mobile
+            // - Advanced analytics tracking
+            // - Payment processing integration
+        })();
+    </script>
+</body>
+</html>

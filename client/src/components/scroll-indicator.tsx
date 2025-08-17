@@ -2,11 +2,11 @@ import { useState, useEffect } from "react";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 
 const sections = [
-  { id: "hero", label: "Home", color: "electric-blue" },
-  { id: "problem", label: "Problem", color: "electric-orange" },
-  { id: "features", label: "Solution", color: "electric-purple" },
-  { id: "benefits", label: "Benefits", color: "neon-green" },
-  { id: "pricing", label: "Pricing", color: "electric-blue" }
+  { id: "hero", label: "Главная", color: "electric-blue" },
+  { id: "problem", label: "Проблема", color: "electric-orange" },
+  { id: "features", label: "Решение", color: "electric-purple" },
+  { id: "benefits", label: "Преимущества", color: "neon-green" },
+  { id: "pricing", label: "Цены", color: "electric-blue" }
 ];
 
 export default function ScrollIndicator() {

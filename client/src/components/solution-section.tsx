@@ -20,8 +20,8 @@ export default function SolutionSection() {
             }`}
             data-testid="heading-solution"
           >
-            Work finds you.<br />
-            <span className="text-electric-blue">Not the other way around.</span>
+            Работа найдет вас.<br />
+            <span className="text-electric-blue">Не наоборот.</span>
           </h2>
         </div>
         
@@ -34,7 +34,7 @@ export default function SolutionSection() {
           >
             <img 
               src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450" 
-              alt="Tech recruitment process" 
+              alt="Процесс технического рекрутинга" 
               className="w-full rounded-2xl"
               data-testid="img-recruitment"
             />
@@ -51,8 +51,8 @@ export default function SolutionSection() {
                 <span className="text-2xl">🎯</span>
               </div>
               <div>
-                <h3 className="text-2xl font-bold mb-2">AI-matching — 89% accuracy</h3>
-                <p className="text-gray-300">Our smart algorithm connects the right talent with the right opportunities</p>
+                <h3 className="text-2xl font-bold mb-2">ИИ-подбор — 89% точность</h3>
+                <p className="text-gray-300">Наш умный алгоритм соединяет правильные таланты с правильными возможностями</p>
               </div>
             </div>
             
@@ -61,8 +61,8 @@ export default function SolutionSection() {
                 <span className="text-2xl">🎥</span>
               </div>
               <div>
-                <h3 className="text-2xl font-bold mb-2">Video resumes — save time</h3>
-                <p className="text-gray-300">Skip the back-and-forth emails. See candidates in action instantly</p>
+                <h3 className="text-2xl font-bold mb-2">Видео-резюме — экономьте время</h3>
+                <p className="text-gray-300">Пропустите переписку по email. Увидьте кандидатов в действии мгновенно</p>
               </div>
             </div>
             
@@ -71,8 +71,8 @@ export default function SolutionSection() {
                 <span className="text-2xl">🔄</span>
               </div>
               <div>
-                <h3 className="text-2xl font-bold mb-2">Talent exchange between companies</h3>
-                <p className="text-gray-300">Share resources, build partnerships, grow together</p>
+                <h3 className="text-2xl font-bold mb-2">Обмен талантами между компаниями</h3>
+                <p className="text-gray-300">Делитесь ресурсами, стройте партнерства, растите вместе</p>
               </div>
             </div>
             
@@ -81,8 +81,8 @@ export default function SolutionSection() {
                 <span className="text-2xl">📊</span>
               </div>
               <div>
-                <h3 className="text-2xl font-bold mb-2">Real-time analytics & reporting</h3>
-                <p className="text-gray-300">Track your hiring success with detailed insights</p>
+                <h3 className="text-2xl font-bold mb-2">Аналитика и отчеты в реальном времени</h3>
+                <p className="text-gray-300">Отслеживайте успех вашего найма с детальными инсайтами</p>
               </div>
             </div>
           </div>

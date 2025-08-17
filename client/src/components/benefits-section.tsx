@@ -20,7 +20,7 @@ export default function BenefitsSection() {
             }`}
             data-testid="heading-benefits"
           >
-            Why ProxiD?
+            Почему ProxiD?
           </h2>
         </div>
         
@@ -35,9 +35,9 @@ export default function BenefitsSection() {
             <div className="bg-electric-blue text-black p-4 rounded-xl inline-block mb-6 no-shadow">
               <span className="text-3xl">⚡</span>
             </div>
-            <h3 className="text-2xl font-bold mb-4">Speed</h3>
+            <h3 className="text-2xl font-bold mb-4">Скорость</h3>
             <div className="text-4xl font-black text-electric-blue mb-2">60%</div>
-            <p className="text-gray-300">Faster hiring than traditional methods</p>
+            <p className="text-gray-300">Быстрее традиционных методов найма</p>
           </div>
           
           <div 
@@ -50,9 +50,9 @@ export default function BenefitsSection() {
             <div className="bg-electric-blue text-black p-4 rounded-xl inline-block mb-6 no-shadow">
               <span className="text-3xl">💰</span>
             </div>
-            <h3 className="text-2xl font-bold mb-4">Savings</h3>
+            <h3 className="text-2xl font-bold mb-4">Экономия</h3>
             <div className="text-4xl font-black text-electric-blue mb-2">$20K+</div>
-            <p className="text-gray-300">Average yearly savings per company</p>
+            <p className="text-gray-300">Средняя годовая экономия на компанию</p>
           </div>
           
           <div 
@@ -65,9 +65,9 @@ export default function BenefitsSection() {
             <div className="bg-electric-blue text-black p-4 rounded-xl inline-block mb-6 no-shadow">
               <span className="text-3xl">📊</span>
             </div>
-            <h3 className="text-2xl font-bold mb-4">Cost</h3>
+            <h3 className="text-2xl font-bold mb-4">Стоимость</h3>
             <div className="text-4xl font-black text-electric-blue mb-2">60%</div>
-            <p className="text-gray-300">Cheaper than traditional recruitment agencies</p>
+            <p className="text-gray-300">Дешевле традиционных рекрутинговых агентств</p>
           </div>
         </div>
       </div>

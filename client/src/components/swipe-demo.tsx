@@ -4,16 +4,16 @@ const cards = [
   {
     id: 1,
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200",
-    title: "Senior Frontend Developer",
-    details: "Remote • $80-120k • React, TypeScript",
-    alt: "Modern office workspace"
+    title: "Старший Frontend разработчик",
+    details: "Удаленно • $80-120k • React, TypeScript",
+    alt: "Современное офисное рабочее пространство"
   },
   {
     id: 2,
     image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200",
-    title: "Marketing Intern",
-    details: "San Francisco • $15-20/hr • Growth, Social",
-    alt: "Startup team collaboration"
+    title: "Маркетинговый стажер",
+    details: "Сан-Франциско • $15-20/час • Growth, Social",
+    alt: "Командное сотрудничество стартапа"
   }
 ];
 
@@ -63,13 +63,13 @@ export default function SwipeDemo() {
                 className="bg-red-500 text-white px-4 py-2 rounded-lg text-sm no-shadow"
                 data-testid="button-pass"
               >
-                Pass
+                Пропустить
               </button>
               <button 
                 className="bg-electric-blue text-black px-4 py-2 rounded-lg text-sm no-shadow"
                 data-testid="button-match"
               >
-                Match
+                Совпадение
               </button>
             </div>
           </div>

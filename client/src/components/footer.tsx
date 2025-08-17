@@ -7,19 +7,19 @@ export default function Footer() {
             <div className="text-2xl font-black text-electric-blue mb-4" data-testid="footer-logo">
               ProxiD
             </div>
-            <p className="text-gray-400">The future of talent exchange.</p>
+            <p className="text-gray-400">Будущее обмена талантами.</p>
           </div>
           <div>
-            <h4 className="font-bold mb-4">Product</h4>
+            <h4 className="font-bold mb-4">Продукт</h4>
             <ul className="space-y-2 text-gray-400">
               <li>
                 <a href="#" className="hover:text-white transition-colors" data-testid="link-features-footer">
-                  Features
+                  Возможности
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-white transition-colors" data-testid="link-pricing-footer">
-                  Pricing
+                  Цены
                 </a>
               </li>
               <li>
@@ -30,48 +30,48 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-4">Company</h4>
+            <h4 className="font-bold mb-4">Компания</h4>
             <ul className="space-y-2 text-gray-400">
               <li>
                 <a href="#" className="hover:text-white transition-colors" data-testid="link-about">
-                  About
+                  О нас
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-white transition-colors" data-testid="link-blog">
-                  Blog
+                  Блог
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-white transition-colors" data-testid="link-careers">
-                  Careers
+                  Карьера
                 </a>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-4">Support</h4>
+            <h4 className="font-bold mb-4">Поддержка</h4>
             <ul className="space-y-2 text-gray-400">
               <li>
                 <a href="#" className="hover:text-white transition-colors" data-testid="link-help">
-                  Help Center
+                  Центр помощи
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-white transition-colors" data-testid="link-contact-footer">
-                  Contact
+                  Контакты
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-white transition-colors" data-testid="link-status">
-                  Status
+                  Статус
                 </a>
               </li>
             </ul>
           </div>
         </div>
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-          <p data-testid="text-copyright">&copy; 2025 ProxiD. All rights reserved.</p>
+          <p data-testid="text-copyright">&copy; 2025 ProxiD. Все права защищены.</p>
         </div>
       </div>
     </footer>

@@ -20,7 +20,7 @@ export default function PricingSection() {
             }`}
             data-testid="heading-pricing"
           >
-            Choose Your Plan
+            Выберите свой план
           </h2>
         </div>
         
@@ -35,25 +35,25 @@ export default function PricingSection() {
             <div className="mb-6">
               <span className="text-6xl">🚀</span>
             </div>
-            <h3 className="text-2xl font-bold mb-4">Starter</h3>
-            <div className="text-4xl font-black text-electric-orange mb-2">Free</div>
-            <p className="text-gray-300 mb-6">Perfect for testing the waters</p>
+            <h3 className="text-2xl font-bold mb-4">Стартовый</h3>
+            <div className="text-4xl font-black text-electric-orange mb-2">Бесплатно</div>
+            <p className="text-gray-300 mb-6">Идеально для тестирования</p>
             <ul className="text-left space-y-2 mb-8">
               <li className="flex items-center">
-                <span className="text-electric-orange mr-2">✓</span>5 job posts
+                <span className="text-electric-orange mr-2">✓</span>5 вакансий
               </li>
               <li className="flex items-center">
-                <span className="text-electric-orange mr-2">✓</span>Basic matching
+                <span className="text-electric-orange mr-2">✓</span>Базовый подбор
               </li>
               <li className="flex items-center">
-                <span className="text-electric-orange mr-2">✓</span>Community access
+                <span className="text-electric-orange mr-2">✓</span>Доступ к сообществу
               </li>
             </ul>
             <button 
               className="w-full bg-gradient-to-r from-electric-orange to-electric-purple text-black py-3 rounded-xl font-bold hover:scale-105 hover:shadow-lg hover:shadow-electric-orange/50 transition-all duration-300 no-shadow"
               data-testid="button-get-started"
             >
-              Get Started
+              Начать
             </button>
           </div>
           
@@ -68,32 +68,32 @@ export default function PricingSection() {
               <span className="text-6xl">⚡</span>
             </div>
             <div className="bg-gradient-to-r from-electric-purple to-neon-green text-black px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block no-shadow">
-              Most Popular
+              Самый популярный
             </div>
-            <h3 className="text-2xl font-bold mb-4">Basic</h3>
+            <h3 className="text-2xl font-bold mb-4">Базовый</h3>
             <div className="text-4xl font-black text-electric-purple mb-2">
-              $15<span className="text-lg text-gray-400">/month</span>
+              $15<span className="text-lg text-gray-400">/месяц</span>
             </div>
-            <p className="text-gray-300 mb-6">For growing startups</p>
+            <p className="text-gray-300 mb-6">Для растущих стартапов</p>
             <ul className="text-left space-y-2 mb-8">
               <li className="flex items-center">
-                <span className="text-electric-purple mr-2">✓</span>50 job posts
+                <span className="text-electric-purple mr-2">✓</span>50 вакансий
               </li>
               <li className="flex items-center">
-                <span className="text-electric-purple mr-2">✓</span>AI matching
+                <span className="text-electric-purple mr-2">✓</span>ИИ-подбор
               </li>
               <li className="flex items-center">
-                <span className="text-electric-purple mr-2">✓</span>Video resumes
+                <span className="text-electric-purple mr-2">✓</span>Видео-резюме
               </li>
               <li className="flex items-center">
-                <span className="text-electric-purple mr-2">✓</span>Analytics dashboard
+                <span className="text-electric-purple mr-2">✓</span>Аналитическая панель
               </li>
             </ul>
             <button 
               className="w-full bg-gradient-to-r from-electric-purple to-neon-green text-black py-3 rounded-xl font-bold hover:scale-105 hover:shadow-lg hover:shadow-electric-purple/50 transition-all duration-300 no-shadow"
               data-testid="button-choose-basic"
             >
-              Choose Basic
+              Выбрать базовый
             </button>
           </div>
           
@@ -107,33 +107,33 @@ export default function PricingSection() {
             <div className="mb-6">
               <span className="text-6xl">🏆</span>
             </div>
-            <h3 className="text-2xl font-bold mb-4">Pro</h3>
+            <h3 className="text-2xl font-bold mb-4">Про</h3>
             <div className="text-4xl font-black text-neon-green mb-2">
-              $199<span className="text-lg text-gray-400">/month</span>
+              $199<span className="text-lg text-gray-400">/месяц</span>
             </div>
-            <p className="text-gray-300 mb-6">For established companies</p>
+            <p className="text-gray-300 mb-6">Для состоявшихся компаний</p>
             <ul className="text-left space-y-2 mb-8">
               <li className="flex items-center">
-                <span className="text-neon-green mr-2">✓</span>Unlimited posts
+                <span className="text-neon-green mr-2">✓</span>Неограниченные вакансии
               </li>
               <li className="flex items-center">
-                <span className="text-neon-green mr-2">✓</span>Advanced AI matching
+                <span className="text-neon-green mr-2">✓</span>Продвинутый ИИ-подбор
               </li>
               <li className="flex items-center">
-                <span className="text-neon-green mr-2">✓</span>Talent exchange
+                <span className="text-neon-green mr-2">✓</span>Обмен талантами
               </li>
               <li className="flex items-center">
-                <span className="text-neon-green mr-2">✓</span>Priority support
+                <span className="text-neon-green mr-2">✓</span>Приоритетная поддержка
               </li>
               <li className="flex items-center">
-                <span className="text-neon-green mr-2">✓</span>Custom integrations
+                <span className="text-neon-green mr-2">✓</span>Кастомные интеграции
               </li>
             </ul>
             <button 
               className="w-full bg-gradient-to-r from-neon-green to-electric-blue text-black py-3 rounded-xl font-bold hover:scale-105 hover:shadow-lg hover:shadow-neon-green/50 transition-all duration-300 no-shadow"
               data-testid="button-go-pro"
             >
-              Go Pro
+              Перейти на Про
             </button>
           </div>
         </div>

@@ -36,7 +36,7 @@ export default function Navigation() {
             }`}
             data-testid="link-problem"
           >
-            Problem
+            Проблема
             <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-electric-orange to-electric-purple transition-all duration-500 group-hover:w-full ${
               activeLink === "problem" ? "w-full animate-pulse" : ""
             }`}></span>
@@ -49,7 +49,7 @@ export default function Navigation() {
             }`}
             data-testid="link-features"
           >
-            Features
+            Возможности
             <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-electric-purple to-neon-green transition-all duration-500 group-hover:w-full ${
               activeLink === "features" ? "w-full animate-pulse" : ""
             }`}></span>
@@ -62,7 +62,7 @@ export default function Navigation() {
             }`}
             data-testid="link-benefits"
           >
-            Benefits
+            Преимущества
             <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon-green to-electric-blue transition-all duration-500 group-hover:w-full ${
               activeLink === "benefits" ? "w-full animate-pulse" : ""
             }`}></span>
@@ -75,7 +75,7 @@ export default function Navigation() {
             }`}
             data-testid="link-pricing"
           >
-            Pricing
+            Цены
             <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-electric-blue to-electric-orange transition-all duration-500 group-hover:w-full ${
               activeLink === "pricing" ? "w-full animate-pulse" : ""
             }`}></span>
@@ -99,7 +99,7 @@ export default function Navigation() {
           className="hidden md:block bg-electric-blue text-black px-6 py-2 rounded-lg font-bold hover:bg-deep-blue hover:scale-105 transition-all duration-300 no-shadow"
           data-testid="button-signin"
         >
-          Sign In
+          Войти
         </button>
 
         {/* Mobile Menu */}
@@ -113,7 +113,7 @@ export default function Navigation() {
               className="block text-white hover:text-electric-orange transition-colors py-2"
               data-testid="mobile-link-problem"
             >
-              Problem
+              Проблема
             </a>
             <a 
               href="#features" 
@@ -121,7 +121,7 @@ export default function Navigation() {
               className="block text-white hover:text-electric-purple transition-colors py-2"
               data-testid="mobile-link-features"
             >
-              Features
+              Возможности
             </a>
             <a 
               href="#benefits" 
@@ -129,7 +129,7 @@ export default function Navigation() {
               className="block text-white hover:text-neon-green transition-colors py-2"
               data-testid="mobile-link-benefits"
             >
-              Benefits
+              Преимущества
             </a>
             <a 
               href="#pricing" 
@@ -137,13 +137,13 @@ export default function Navigation() {
               className="block text-white hover:text-electric-blue transition-colors py-2"
               data-testid="mobile-link-pricing"
             >
-              Pricing
+              Цены
             </a>
             <button 
               className="w-full bg-gradient-to-r from-electric-blue to-electric-purple text-black px-6 py-3 rounded-lg font-bold hover:scale-105 hover:shadow-lg hover:shadow-electric-blue/50 transition-all duration-300 no-shadow"
               data-testid="mobile-button-signin"
             >
-              Sign In
+              Войти
             </button>
           </div>
         </div>
